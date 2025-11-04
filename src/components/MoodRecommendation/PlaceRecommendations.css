@@ -1,0 +1,373 @@
+/* PlaceRecommendations.css */
+.place-recommendations {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.recommendations-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #5a6268;
+  transform: translateY(-50%) translateX(-5px);
+}
+
+.back-btn.secondary {
+  background: #e9ecef;
+  color: #495057;
+  margin: 20px auto;
+}
+
+.back-btn.secondary:hover {
+  background: #dee2e6;
+}
+
+.mood-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 20px 40px;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  border: 3px solid;
+  max-width: 600px;
+}
+
+.mood-emoji {
+  font-size: 3rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+.mood-text h2 {
+  margin: 0 0 8px 0;
+  color: #2d3748;
+  font-size: 1.8rem;
+}
+
+.mood-description {
+  margin: 0;
+  color: #718096;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.place-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid #f1f3f4;
+}
+
+.place-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.place-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.place-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.place-card:hover .place-image img {
+  transform: scale(1.1);
+}
+
+.place-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 25px 20px;
+}
+
+.place-overlay h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.place-type {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  backdrop-filter: blur(10px);
+}
+
+.place-distance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.place-details {
+  padding: 25px;
+}
+
+.place-description {
+  color: #4a5568;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.place-highlights, .place-activities {
+  margin-bottom: 20px;
+}
+
+.place-highlights h4, .place-activities h4 {
+  margin: 0 0 12px 0;
+  color: #2d3748;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.highlights-tags, .activities-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.highlight-tag, .activity-tag {
+  background: #f8f9fa;
+  color: #495057;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.highlight-tag:hover, .activity-tag:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+}
+
+.place-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.meta-item i {
+  width: 16px;
+  color: #667eea;
+}
+
+.mood-match {
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  border: 1px solid;
+  border-color: inherit;
+}
+
+.mood-match i {
+  font-size: 1rem;
+}
+
+.show-plan-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.show-plan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.recommendations-footer {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.recommendations-footer p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.no-places {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.no-places i {
+  font-size: 4rem;
+  color: #6c757d;
+  margin-bottom: 20px;
+}
+
+.no-places h3 {
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+
+.no-places p {
+  color: #718096;
+  margin-bottom: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .place-recommendations {
+    padding: 15px;
+  }
+
+  .recommendations-header {
+    margin-bottom: 30px;
+  }
+
+  .back-btn {
+    position: relative;
+    top: auto;
+    transform: none;
+    margin-bottom: 20px;
+    justify-content: center;
+    width: auto;
+  }
+
+  .mood-indicator {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .mood-emoji {
+    font-size: 2.5rem;
+  }
+
+  .mood-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .places-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .place-card {
+    margin: 0 10px;
+  }
+
+  .place-meta {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .place-recommendations {
+    padding: 10px;
+  }
+
+  .mood-indicator {
+    padding: 15px;
+  }
+
+  .mood-text h2 {
+    font-size: 1.3rem;
+  }
+
+  .place-details {
+    padding: 20px;
+  }
+
+  .highlights-tags, .activities-tags {
+    gap: 6px;
+  }
+
+  .highlight-tag, .activity-tag {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+}
